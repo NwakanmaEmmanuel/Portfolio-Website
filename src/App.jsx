@@ -6,7 +6,7 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Highlights from "./components/Highlights";
 import Marquee from "./components/Marquee";
-import Navbar from "./components/Navbar";
+import Navbar from "./components/NavBar";
 import Preloader from "./components/Preloader";
 import Process from "./components/Process";
 import Projects from "./components/Projects";
