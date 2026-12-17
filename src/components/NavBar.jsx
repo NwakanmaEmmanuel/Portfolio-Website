@@ -1,37 +1,75 @@
-import { useState, useEffect } from "react";
-import { navLinks } from "../data/data";
+import { useEffect, useRef, useState } from "react";
+import { profile, whatsNew } from "../data/profile";
 
-export default function Navbar() {
+export default function Navbar({ onOpenPalette }) {
   const [scrolled, setScrolled] = useState(false);
+  const [newsOpen, setNewsOpen] = useState(false);
+  const newsRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTo = (id) => {
-    document.getElementById(id.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
-  };
+  // close the "What's new" popover on outside click
+  useEffect(() => {
+    if (!newsOpen) return;
+    const close = (e) => {
+      if (newsRef.current && !newsRef.current.contains(e.target)) setNewsOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [newsOpen]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-8 h-16 flex items-center justify-between ${
-        scrolled ? "bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100" : "bg-transparent"
+    <header
+      className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
+        scrolled ? "border-b border-line bg-ink/80 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
-      <span className="font-bold text-xl text-gray-900 tracking-tight">Emmanuel Nwakanma </span>
-      <div className="flex gap-8">
-        {navLinks.map((link) => (
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 md:px-8">
+        <a href="#top" className="font-display text-xl font-bold tracking-tight">
+          {profile.brand}
+          <span className="text-accent">.</span>
+        </a>
+
+        <div className="flex items-center gap-3">
           <button
-            key={link}
-            onClick={() => scrollTo(link)}
-            className="text-sm text-gray-500 cursor-pointer hover:text-gray-900 transition-colors font-medium"
+            onClick={onOpenPalette}
+            className="hidden items-center gap-1 rounded-md border border-line px-2 py-1 font-mono text-xs text-muted transition hover:border-accent hover:text-cream sm:flex"
+            aria-label="Open quick navigation"
           >
-            {link}
+            ⌘ K
           </button>
-        ))}
-      </div>
-    </nav>
+
+          <div className="relative" ref={newsRef}>
+            <button
+              onClick={() => setNewsOpen((o) => !o)}
+              className="flex items-center gap-2 text-sm text-cream underline decoration-line underline-offset-4 transition hover:decoration-accent"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+              </span>
+              What's new?
+            </button>
+
+            {newsOpen && (
+              <div className="absolute right-0 mt-3 w-72 rounded-lg border border-line bg-panel p-4 shadow-2xl">
+                <ul className="space-y-3">
+                  {whatsNew.map((item) => (
+                    <li key={item.text}>
+                      <p className="font-mono text-[11px] uppercase tracking-widest text-accent">{item.when}</p>
+                      <p className="text-sm text-cream">{item.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </nav>
+    </header>
   );
 }

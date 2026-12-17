@@ -1,16 +1,42 @@
-# React + Vite
+# Emmanuel Nwakanma — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite + Tailwind CSS v4. Dark, developer-focused, with a loading counter, scroll-reveal sections, a skills marquee, ⌘K quick nav and a cursor-follow "VIEW" bubble on project cards.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build in dist/
+```
 
-## React Compiler
+Deploy: push to GitHub → import the repo on Vercel (framework preset: Vite). No env vars needed.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Edit content (no component changes needed)
 
-## Expanding the ESLint configuration
+| What | File |
+| --- | --- |
+| Name, headline, intro, email, socials, toolkit, marquee, "What's new" | `src/data/profile.js` |
+| Experience & highlights rows | `src/data/experience.js` |
+| Projects (add `live` / `repo` links as you deploy) | `src/data/projects.js` |
+| Colours & fonts (change `--color-accent` to rebrand) | `src/index.css` → `@theme` |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Photo:** drop a square-ish photo at `public/me.jpg`. It shows in grayscale and turns to colour on hover. Until then, an "EN" placeholder shows.
+
+**Résumé:** set `resume` in `profile.js` to a CV link and "My Résumé" appears in the footer.
+
+## Structure
+
+```
+src/
+  App.jsx                 page layout + ⌘K shortcut
+  data/                   all text content
+  hooks/useReveal.js      blur-in on scroll (IntersectionObserver)
+  hooks/useLagosTime.js   live footer clock
+  components/
+    Preloader  Navbar  CommandPalette  Hero  Marquee  About
+    Highlights  Toolkit  Process  Projects  ProjectCard
+    CursorBubble  Contact  Footer  ScrollTop  Reveal  SectionLabel
+```
+
+The contact form opens the visitor's mail app with the message prefilled. To receive messages directly, swap `handleSubmit` in `Contact.jsx` for Formspree or EmailJS.

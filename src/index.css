@@ -1,10 +1,53 @@
 @import "tailwindcss";
 
+/* One place to change the look. Swap --color-accent to rebrand the whole site. */
+@theme {
+  --color-ink: #0d0d0f;
+  --color-panel: #151518;
+  --color-line: #26262b;
+  --color-cream: #f2f2f0;
+  --color-muted: #9a9aa3;
+  --color-accent: #c4f26a;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --animate-marquee: marquee 35s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  @apply bg-ink text-cream font-sans antialiased;
+}
+
 ::selection {
-  background: #1a1a2e;
-  color: #fff;
+  @apply bg-accent text-ink;
+}
+
+/* Scroll reveal: elements start blurred + low, then settle in */
+.reveal {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, filter 0.8s ease, transform 0.8s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; filter: none; transform: none; transition: none; }
+  .animate-marquee { animation: none; }
 }
